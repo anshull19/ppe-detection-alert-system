@@ -101,8 +101,6 @@ Training workflow:
 
 # System Architecture
 
-## System Architecture
-
 ```
 Camera Feed
      │
@@ -187,8 +185,8 @@ ppe-detection-alert-system
 
 ---
 
-# Author
+## Author
 
-Anshul Kamble
-AI Engineer
-GitHub: https://github.com/anshull19
+- **Anshul Kamble**
+- AI Engineer
+- GitHub: https://github.com/anshull19
