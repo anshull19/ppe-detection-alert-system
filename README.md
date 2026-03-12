@@ -101,15 +101,24 @@ Training workflow:
 
 # System Architecture
 
+## System Architecture
+
+```
 Camera Feed
-   ↓
+     │
+     ▼
 YOLOv11 Detection Model
-   ↓
+     │
+     ▼
 Safety Violation Detection Logic
-   ↓
+     │
+     ▼
 Email Alert System
-   ↓
+     │
+     ▼
 Flask Web Dashboard
+```
+
 
 ---
 
