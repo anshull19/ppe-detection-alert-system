@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Safety</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+<header class="bg-black bg-opacity-90 fixed w-full top-0 left-0 shadow-md">
+    <nav class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+        <!-- Logo -->
+        <div class="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+            Construction Safety AI
+        </div>
+        
+        <!-- Navigation -->
+        <ul class="flex space-x-6">
+            <li><a href="/" class="text-white font-medium hover:text-orange-400 transition">Home</a></li>
+            <li><a href="{{ url_for('register') }}" class="text-white font-medium hover:text-orange-400 transition">Register Site</a></li>
+            
+            <li class="relative group">
+                <a href="#" class="text-white font-medium hover:text-orange-400 transition">Sites ▾</a>
+                <ul id="siteDropdown" class="absolute left-0 mt-2 w-40 bg-black bg-opacity-90 rounded-md shadow-lg 
+                           invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300">
+                    <!-- Sites will be dynamically loaded here -->
+                </ul>
+            </li>
+            
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="h-screen flex flex-col justify-center items-center text-center px-6">
+    <h1 class="text-4xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+        Enhancing Construction Safety with AI
+    </h1>
+    <p class="text-lg text-gray-300 max-w-lg mt-4">
+        Monitor worker PPE compliance in real-time and ensure a safer work environment with AI-powered detection.
+    </p>
+    <a href="{{ url_for('register') }}" class="mt-6 px-6 py-3 bg-orange-500 text-white font-bold rounded-lg shadow-md hover:scale-105 transition">
+        Register Your Site
+    </a>
+</section>
+
+<!-- Footer -->
+<footer class="bg-black py-4 text-center text-gray-400">
+    <p>© 2024 Construction Safety AI. All rights reserved.</p>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        loadSites(); // Load sites on page load
+    });
+
+    // Load registered sites from localStorage
+    function loadSites() {
+        const siteDropdown = document.getElementById("siteDropdown");
+        siteDropdown.innerHTML = ""; // Clear existing options
+
+        const sites = JSON.parse(localStorage.getItem("sites")) || [];
+        if (sites.length === 0) {
+            siteDropdown.innerHTML = '<li class="px-4 py-2 text-gray-500">No sites registered yet.</li>';
+        } else {
+            sites.forEach(site => {
+                siteDropdown.innerHTML += `
+                    <li>
+                        <a href="#" onclick="openWebcam('${site}')" 
+                           class="block px-4 py-2 text-white hover:bg-orange-500 rounded-md transition">
+                            ${site}
+                        </a>
+                    </li>`;
+            });
+        }
+    }
+
+    // Open webcam when selecting a site
+    function openWebcam(siteName) {
+        if (siteName) {
+            window.location.href = `/webcam?site_name=${siteName}`;
+        }
+    }
+</script>
+
+
+</body>
+</html>
+
+
+

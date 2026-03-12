@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Site</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="bg-black bg-opacity-90 fixed w-full top-0 left-0 shadow-md">
+        <nav class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+            <!-- Logo -->
+            <div class="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                PPE Detector
+            </div>
+
+            <!-- Navigation -->
+            <ul class="flex space-x-6">
+                <li><a href="/" class="text-white font-medium hover:text-orange-400 transition">Home</a></li>
+                <li><a href="{{ url_for('register') }}" class="text-white font-medium hover:text-orange-400 transition">Register Site</a></li>
+
+                <!-- Dropdown Menu for Sites -->
+                <li class="relative group">
+                    <a href="#" class="text-white font-medium hover:text-orange-400 transition">Sites ▾</a>
+                    <ul id="siteDropdown"
+                        class="absolute hidden group-hover:block bg-black bg-opacity-90 mt-2 w-40 rounded-md shadow-lg">
+                        <!-- Dynamically load sites here -->
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Registration Form -->
+    <div class="min-h-screen flex flex-col justify-center items-center px-6 mt-20">
+        <h2 class="text-3xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+            Register Your Construction Site
+        </h2>
+
+        <form id="registerForm" class="bg-gray-800 p-6 mt-6 rounded-lg shadow-lg w-full max-w-md">
+            <!-- Name Field -->
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-1">Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required
+                    class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-orange-500">
+            </div>
+
+            <!-- Email Field -->
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-1">Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required
+                    class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-orange-500">
+            </div>
+
+            <!-- Site Name Field -->
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-1">Site Name</label>
+                <input type="text" name="site_name" id="site_name" placeholder="Enter site name" required
+                    class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-orange-500">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg shadow-md transition">
+                Register
+            </button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-4 text-center text-gray-400 mt-10">
+        <p>© 2024 PPE Detection System. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            loadSites(); // Load sites when page loads
+
+            const form = document.getElementById("registerForm");
+            form.addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevent default form submission
+
+                const siteName = document.querySelector('input[name="site_name"]').value.trim();
+
+                if (siteName) {
+                    saveSite(siteName);
+                    alert("Site registered successfully!");
+                    window.location.href = "/"; // Redirect to home after registering
+                }
+            });
+        });
+
+        // Save site to localStorage
+        function saveSite(siteName) {
+            let sites = JSON.parse(localStorage.getItem("sites")) || [];
+            if (!sites.includes(siteName)) {
+                sites.push(siteName);
+                localStorage.setItem("sites", JSON.stringify(sites));
+            }
+        }
+
+        // Load sites into dropdown
+        function loadSites() {
+            const siteDropdown = document.getElementById("siteDropdown");
+            siteDropdown.innerHTML = ""; // Clear any existing sites
+
+            const sites = JSON.parse(localStorage.getItem("sites")) || [];
+            if (sites.length === 0) {
+                siteDropdown.innerHTML = `
+                    <li class="px-4 py-2 text-gray-500">No sites registered yet.</li>`;
+            } else {
+                sites.forEach(site => {
+                    siteDropdown.innerHTML += `
+                        <li>
+                            <a href="/webcam?site_name=${site}" 
+                               class="block px-4 py-2 text-white hover:bg-orange-500 rounded-md transition">
+                                ${site}
+                            </a>
+                        </li>`;
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
